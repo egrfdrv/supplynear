@@ -1,112 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SupplyNear — Restaurant Supply, Simplified</title>
 <style>
-:root{--navy:#14263d;--blue:#2864a8;--bg:#f4f7fb;--ink:#243447;--muted:#667789;--line:#dce4ed;--white:#fff;--green:#18794e}
+:root{--navy:#14263d;--blue:#2864a8;--bg:#f4f7fb;--ink:#243447;--muted:#667789;--line:#dce4ed;--white:#fff;--green:#18794e;--gold:#a56b13}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:22px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:23px;font-weight:800;letter-spacing:.4px}.logo span{color:#8fc2ff}
-nav{display:flex;gap:20px;font-size:14px;color:#d8e5f4}.pill{border:1px solid #54708d;padding:8px 12px;border-radius:20px;font-size:12px}
-main{max-width:1120px;margin:32px auto;padding:0 22px}
-.hero{background:linear-gradient(120deg,#e5effb,#fff);border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center}
-.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
-h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:10px 0 12px;color:var(--navy)}
-.hero p{color:var(--muted);line-height:1.6;max-width:620px;margin:0}
-.hero-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 8px 25px #14263d0c}
-.stat{font-size:26px;font-weight:800;color:var(--navy)}.statlabel{font-size:12px;color:var(--muted)}
-.searchbar{display:flex;gap:10px;margin:24px 0 18px}
+header{background:var(--navy);color:#fff;padding:19px max(22px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:3}
+.logo{font-size:23px;font-weight:800;letter-spacing:.4px}.logo span{color:#8fc2ff}nav{display:flex;gap:22px;font-size:13px;color:#d8e5f4}nav a{color:inherit;text-decoration:none}.pill{border:1px solid #54708d;padding:8px 12px;border-radius:20px;font-size:11px;letter-spacing:.4px}
+main{max-width:1160px;margin:28px auto;padding:0 22px}.hero{background:linear-gradient(120deg,#e5effb,#fff);border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:10px 0 12px;color:var(--navy)}.hero p{color:var(--muted);line-height:1.6;max-width:650px;margin:0}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 8px 25px #14263d0c}.stat{font-size:25px;font-weight:800;color:var(--navy)}.statlabel{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0 14px}.tab{background:#fff;color:var(--navy);border:1px solid var(--line);padding:10px 14px;border-radius:10px;font-size:13px}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block}.toolbar{display:flex;gap:10px;margin:16px 0;align-items:center}.toolbar input{flex:1}
 input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink);width:100%}
-button{border:0;border-radius:10px;padding:12px 16px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(.94)}button.secondary{background:#e8f0fa;color:var(--navy);border:1px solid var(--line)}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 14px}
-h2{font-size:21px;color:var(--navy);margin:0}.hint{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;display:flex;flex-direction:column;gap:10px;min-height:220px}
-.tag{display:inline-block;background:#eef4fb;color:#285b91;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700;width:max-content}
-.card h3{margin:0;color:var(--navy);font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.meta{font-size:12px;color:var(--muted);margin-top:auto}.card button{width:100%}
-.notice{background:#fff8e8;border:1px solid #f1dfb8;color:#72551d;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:22px}
-footer{max-width:1120px;margin:24px auto 40px;padding:0 22px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.modal{display:none;position:fixed;inset:0;background:#0b1725a6;align-items:center;justify-content:center;padding:18px;z-index:5}
-.modal.open{display:flex}.dialog{background:#fff;border-radius:16px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
-.dialog h2{margin-bottom:8px}.formrow{margin:12px 0}.formrow label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:var(--muted)}
-.toast{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;z-index:8}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.searchbar{flex-direction:column}nav{display:none}header{padding:18px 22px}}
-</style>
-</head>
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer;font-size:13px}button:hover{filter:brightness(.94)}button.secondary{background:#e8f0fa;color:var(--navy);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 12px}h2{font-size:20px;color:var(--navy);margin:0}.hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:9px;min-height:225px}
+.tag{display:inline-block;background:#eef4fb;color:#285b91;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700;width:max-content}.card h3{margin:0;color:var(--navy);font-size:16px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.meta{font-size:11px;color:var(--muted);margin-top:auto}.card-actions{display:flex;gap:7px}.card-actions button{flex:1;padding:9px 8px}
+.comparebar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#edf4fc;border:1px solid #d6e5f5;padding:12px 14px;border-radius:12px;margin:14px 0;font-size:13px}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f7f9fc;color:var(--navy)}td{color:var(--ink)}
+.ai-box,.quote-box,.empty{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.ai-box{background:linear-gradient(120deg,#f1f6fc,#fff)}.ai-row{display:flex;gap:9px;margin:14px 0}.ai-results{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.mini{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px}.mini b{color:var(--navy);font-size:13px}.mini p{font-size:12px;color:var(--muted);line-height:1.45}
+.quote-list{display:flex;flex-direction:column;gap:9px;margin:14px 0}.quote-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);padding:11px 12px;border-radius:10px;background:#fff;font-size:13px}.quote-item button{padding:6px 9px;background:#fbeeee;color:#963c3c}.notice{background:#fff8e8;border:1px solid #f1dfb8;color:#72551d;padding:12px 14px;border-radius:10px;font-size:11px;line-height:1.5;margin-top:22px}
+footer{max-width:1160px;margin:24px auto 38px;padding:0 22px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#0b1725a6;align-items:center;justify-content:center;padding:18px;z-index:6}.modal.open{display:flex}.dialog{background:#fff;border-radius:16px;padding:22px;max-width:540px;width:100%;max-height:90vh;overflow:auto}.dialog h2{margin-bottom:8px}.formrow{margin:12px 0}.formrow label{display:block;font-size:11px;font-weight:700;margin-bottom:6px;color:var(--muted)}.toast{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:12px;z-index:8}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.toolbar,.ai-row{flex-direction:column}.ai-results{grid-template-columns:1fr}nav{display:none}header{padding:16px 20px}.comparebar{align-items:flex-start;flex-direction:column}}
+</style></head>
 <body>
-<header>
-  <div class="logo">Supply<span>Near</span></div>
-  <nav><span>Find suppliers</span><span>How it works</span><span>For suppliers</span></nav>
-  <div class="pill">EARLY CONCEPT DEMO</div>
-</header>
+<header><div class="logo">Supply<span>Near</span></div><nav><a href="#market" onclick="showTab('market')">Marketplace</a><a href="#compare" onclick="showTab('compare')">Compare</a><a href="#quote" onclick="showTab('quote')">Procurement list</a><a href="#assistant" onclick="showTab('assistant')">AI search</a></nav><div class="pill">INTERACTIVE CONCEPT DEMO</div></header>
 <main>
-  <section class="hero">
-    <div>
-      <div class="eyebrow">Restaurant procurement, made clearer</div>
-      <h1>Find the right food suppliers. Compare offers. Save time.</h1>
-      <p>SupplyNear is a concept marketplace connecting restaurants with food suppliers. Explore sample supplier profiles and try a simple request-for-quote workflow.</p>
-    </div>
-    <div class="hero-card">
-      <div class="stat">One place</div><div class="statlabel">to discover suppliers and start a purchasing conversation</div>
-      <hr style="border:0;border-top:1px solid #e6edf4;margin:16px 0">
-      <div style="display:flex;justify-content:space-between;gap:10px"><div><div class="stat">3</div><div class="statlabel">sample suppliers</div></div><div><div class="stat">4</div><div class="statlabel">product categories</div></div><div><div class="stat">1</div><div class="statlabel">simple RFQ flow</div></div></div>
-    </div>
-  </section>
+<section class="hero"><div><div class="eyebrow">Restaurant procurement, made clearer</div><h1>Find suppliers. Compare options. Build a smarter order.</h1><p>SupplyNear explores a simpler way for restaurants to discover food suppliers, compare illustrative offers, and prepare purchasing requests in one place.</p></div>
+<div class="hero-card"><div class="stat">One workspace</div><div class="statlabel">for supplier discovery and procurement planning</div><hr style="border:0;border-top:1px solid #e6edf4;margin:15px 0"><div style="display:flex;justify-content:space-between;gap:8px"><div><div class="stat" id="supplierCount">4</div><div class="statlabel">sample suppliers</div></div><div><div class="stat">3</div><div class="statlabel">new workflows</div></div><div><div class="stat" id="quoteCount">0</div><div class="statlabel">list items</div></div></div></div></section>
+<div class="tabs"><button class="tab active" id="tab-market" onclick="showTab('market')">Marketplace</button><button class="tab" id="tab-compare" onclick="showTab('compare')">Compare suppliers <span id="compareBadge">(0)</span></button><button class="tab" id="tab-quote" onclick="showTab('quote')">Procurement list <span id="quoteBadge">(0)</span></button><button class="tab" id="tab-assistant" onclick="showTab('assistant')">AI-assisted search</button></div>
 
-  <div class="searchbar">
-    <input id="search" placeholder="Search products or suppliers (e.g. vegetables, dairy)" aria-label="Search suppliers">
-    <select id="category" aria-label="Filter by category">
-      <option value="">All categories</option><option>Vegetables</option><option>Dairy</option><option>Meat</option><option>Pantry</option>
-    </select>
-    <button onclick="renderSuppliers()">Search suppliers</button>
-  </div>
+<section class="panel active" id="panel-market"><div class="sectionhead"><div><div class="eyebrow">Marketplace preview</div><h2>Explore suppliers</h2></div><div class="hint">Fictional sample data · illustrative only</div></div>
+<div class="toolbar"><input id="search" placeholder="Search products or suppliers (e.g. vegetables, dairy)"><select id="category" style="max-width:190px"><option value="">All categories</option><option>Vegetables</option><option>Dairy</option><option>Meat</option><option>Pantry</option></select><button onclick="renderSuppliers()">Search</button></div><div class="grid" id="supplierGrid"></div>
+<div class="comparebar"><span><b>Tip:</b> Select up to three suppliers to compare their sample product ranges.</span><button class="secondary" onclick="showTab('compare')">Open comparison</button></div></section>
 
-  <div class="sectionhead"><div><div class="eyebrow">Marketplace preview</div><h2>Explore suppliers</h2></div><div class="hint">Sample data · not real offers</div></div>
-  <section class="grid" id="supplierGrid"></section>
+<section class="panel" id="panel-compare"><div class="sectionhead"><div><div class="eyebrow">Side-by-side view</div><h2>Compare suppliers</h2></div><div class="hint">Select suppliers in Marketplace</div></div><div id="compareContent" class="empty">No suppliers selected yet. Go to Marketplace and choose “Add to compare” on up to three supplier cards.</div></section>
 
-  <div class="notice"><b>Prototype notice:</b> This is a demonstration interface with fictional supplier profiles and illustrative product information. It does not process real orders, payments, or supplier enquiries. No customer or supplier relationships are claimed.</div>
-</main>
-<footer><span>© 2026 SupplyNear · Concept prototype</span><span>Built to explore a simpler B2B food-sourcing workflow</span></footer>
+<section class="panel" id="panel-quote"><div class="sectionhead"><div><div class="eyebrow">Plan a purchasing request</div><h2>Your procurement list</h2></div><div class="hint">Saved in this browser session</div></div><div class="quote-box"><p class="hint">Add products from supplier cards or enter your own purchasing needs below.</p><div class="toolbar"><input id="customItem" placeholder="e.g. 8 kg potatoes, 5 L cooking oil"><button onclick="addCustom()">Add item</button></div><div id="quoteList" class="quote-list"></div><button onclick="openRequest()" id="requestBtn">Prepare request</button></div></section>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="dialog">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Request an offer</h2><button class="secondary" onclick="closeModal()">Close</button></div>
-    <p id="supplierName" style="color:#667789;font-size:13px;margin-top:0"></p>
-    <div class="formrow"><label for="business">Restaurant / business name</label><input id="business" placeholder="Your restaurant"></div>
-    <div class="formrow"><label for="product">What do you need?</label><input id="product" placeholder="e.g. 10 kg tomatoes"></div>
-    <div class="formrow"><label for="email">Contact email</label><input id="email" type="email" placeholder="you@example.com"></div>
-    <div class="formrow"><label for="notes">Additional details (optional)</label><textarea id="notes" rows="3" placeholder="Delivery area, preferred date, specifications..."></textarea></div>
-    <button style="width:100%" onclick="submitDemo()">Preview request</button>
-    <p class="hint" style="margin-bottom:0">Demo only: this form does not send data to a supplier.</p>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
+<section class="panel" id="panel-assistant"><div class="sectionhead"><div><div class="eyebrow">Natural-language discovery concept</div><h2>AI-assisted supplier search</h2></div><div class="hint">Rule-based demo · no live AI connection</div></div><div class="ai-box"><p style="margin-top:0;color:var(--muted);font-size:13px;line-height:1.5">Describe what your restaurant needs in everyday language. This prototype will identify relevant sample categories and suggest matching supplier profiles. A future version could connect this workflow to an AI model and verified supplier catalogues.</p><div class="ai-row"><input id="aiQuery" placeholder="e.g. I need fresh vegetables and dairy for a small cafe"><button onclick="runAssistant()">Find matches</button></div><div id="aiOutput" class="hint">Try a sample request to see suggested matches.</div></div></section>
+
+<div class="notice"><b>Prototype transparency:</b> This is an independent concept demonstration. Supplier profiles and product ranges are fictional sample data; any displayed prices or availability are not real offers. The request workflow is a local preview only and does not transmit data, place orders, process payments, or connect to real suppliers. The AI-assisted search is a rule-based demonstration, not a live AI integration.</div>
+</main><footer><span>© 2026 SupplyNear · Independent concept prototype</span><span>Exploring a clearer B2B food-sourcing workflow</span></footer>
+
+<div class="modal" id="modal"><div class="dialog"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Request preview</h2><button class="secondary" onclick="closeModal()">Close</button></div><p class="hint">This preview helps define a future request-for-quotation workflow. Nothing will be sent.</p><div class="formrow"><label>Restaurant / business name</label><input id="business" placeholder="Your restaurant"></div><div class="formrow"><label>Contact email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="formrow"><label>Procurement needs</label><textarea id="requestText" rows="5"></textarea></div><button style="width:100%" onclick="submitPreview()">Create local preview</button></div></div><div class="toast" id="toast"></div>
 <script>
-const suppliers = [
- {name:"GreenField Produce",category:"Vegetables",desc:"Illustrative local produce supplier profile with seasonal vegetables and fruit.",products:"Tomatoes · Leafy greens · Root vegetables",location:"Sample profile · Regional"},
- {name:"North Dairy Co.",category:"Dairy",desc:"Illustrative dairy supplier profile for cafés, restaurants, and bakeries.",products:"Milk · Cream · Butter · Cheese",location:"Sample profile · Regional"},
- {name:"Market Pantry Foods",category:"Pantry",desc:"Illustrative wholesale pantry supplier profile for everyday kitchen essentials.",products:"Flour · Oils · Grains · Canned goods",location:"Sample profile · Regional"},
- {name:"Meadow & Farm",category:"Meat",desc:"Illustrative meat supplier profile with configurable cuts and pack sizes.",products:"Poultry · Beef · Pork",location:"Sample profile · Regional"}
+const suppliers=[
+{id:"green",name:"GreenField Produce",category:"Vegetables",desc:"Illustrative produce supplier profile focused on seasonal fruit and vegetables.",products:"Tomatoes · Leafy greens · Root vegetables",location:"Sample profile · Regional",lead:"Fresh produce"},
+{id:"dairy",name:"North Dairy Co.",category:"Dairy",desc:"Illustrative dairy supplier profile for cafés, restaurants, and bakeries.",products:"Milk · Cream · Butter · Cheese",location:"Sample profile · Regional",lead:"Chilled dairy"},
+{id:"pantry",name:"Market Pantry Foods",category:"Pantry",desc:"Illustrative wholesale pantry profile for everyday kitchen essentials.",products:"Flour · Oils · Grains · Canned goods",location:"Sample profile · Regional",lead:"Dry goods"},
+{id:"meat",name:"Meadow & Farm",category:"Meat",desc:"Illustrative meat supplier profile with configurable cuts and pack sizes.",products:"Poultry · Beef · Pork",location:"Sample profile · Regional",lead:"Meat products"}
 ];
-function renderSuppliers(){
- const q=document.getElementById('search').value.toLowerCase();
- const c=document.getElementById('category').value;
- const list=suppliers.filter(s=>(!c||s.category===c)&&(!q||(s.name+' '+s.category+' '+s.products+' '+s.desc).toLowerCase().includes(q)));
- document.getElementById('supplierGrid').innerHTML=list.length?list.map((s,i)=>`<article class="card"><span class="tag">${s.category}</span><h3>${s.name}</h3><p>${s.desc}</p><p><b>Product range:</b> ${s.products}</p><div class="meta">${s.location}</div><button onclick="openModal('${s.name.replace(/'/g,"\\'")}')">Request an offer</button></article>`).join(''):'<p>No matching sample suppliers. Try another search.</p>';
-}
-function openModal(name){document.getElementById('supplierName').textContent='Supplier: '+name;document.getElementById('modal').classList.add('open')}
+let compared=[],items=[];
+function showTab(name){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById('panel-'+name).classList.add('active');document.getElementById('tab-'+name).classList.add('active');if(name==='compare')renderCompare();if(name==='quote')renderQuote();window.scrollTo({top:0,behavior:'smooth'})}
+function renderSuppliers(){let q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('category').value;let list=suppliers.filter(s=>(!c||s.category===c)&&(!q||(s.name+' '+s.category+' '+s.products+' '+s.desc).toLowerCase().includes(q)));document.getElementById('supplierGrid').innerHTML=list.length?list.map(s=>`<article class="card"><span class="tag">${s.category}</span><h3>${s.name}</h3><p>${s.desc}</p><p><b>Sample range:</b> ${s.products}</p><div class="meta">${s.location}</div><div class="card-actions"><button onclick="addCompare('${s.id}')" class="secondary">${compared.includes(s.id)?'Added ✓':'Add to compare'}</button><button onclick="addItem('${s.lead}')">Add to list</button></div></article>`).join(''):'<p>No matching sample suppliers. Try another search.</p>'}
+function addCompare(id){if(compared.includes(id)){toast('Supplier already selected.');return}if(compared.length>=3){toast('Compare up to three suppliers at a time.');return}compared.push(id);updateCounts();renderSuppliers();toast('Added to comparison.')}
+function renderCompare(){let chosen=suppliers.filter(s=>compared.includes(s.id));if(!chosen.length){document.getElementById('compareContent').innerHTML='No suppliers selected yet. Go to Marketplace and choose “Add to compare” on up to three supplier cards.';return}document.getElementById('compareContent').innerHTML=`<div class="tablewrap"><table><thead><tr><th>Criteria</th>${chosen.map(s=>`<th>${s.name}</th>`).join('')}</tr></thead><tbody><tr><td><b>Category</b></td>${chosen.map(s=>`<td>${s.category}</td>`).join('')}</tr><tr><td><b>Sample product range</b></td>${chosen.map(s=>`<td>${s.products}</td>`).join('')}</tr><tr><td><b>Profile focus</b></td>${chosen.map(s=>`<td>${s.lead}</td>`).join('')}</tr><tr><td><b>Profile status</b></td>${chosen.map(s=>`<td>Illustrative sample</td>`).join('')}</tr></tbody></table></div><p class="hint" style="margin-top:12px">Comparison is based on fictional demo profiles, not verified supplier data.</p><button class="secondary" onclick="compared=[];updateCounts();renderCompare();renderSuppliers()">Clear comparison</button>`}
+function addItem(v){items.push(v);updateCounts();toast('Added to procurement list.')}
+function addCustom(){let v=document.getElementById('customItem').value.trim();if(!v)return;items.push(v);document.getElementById('customItem').value='';updateCounts();renderQuote();toast('Item added.')}
+function removeItem(i){items.splice(i,1);updateCounts();renderQuote()}
+function renderQuote(){let el=document.getElementById('quoteList');el.innerHTML=items.length?items.map((v,i)=>`<div class="quote-item"><span>${v}</span><button onclick="removeItem(${i})">Remove</button></div>`).join(''):'<div class="empty hint">Your list is empty. Add a sample product from Marketplace or enter a custom item above.</div>'}
+function updateCounts(){document.getElementById('compareBadge').textContent='('+compared.length+')';document.getElementById('quoteBadge').textContent='('+items.length+')';document.getElementById('quoteCount').textContent=items.length}
+function runAssistant(){let q=document.getElementById('aiQuery').value.toLowerCase();if(!q.trim()){toast('Describe what you need first.');return}let matches=suppliers.filter(s=>{let words=(s.category+' '+s.products+' '+s.name).toLowerCase();return q.split(/[^a-z]+/).filter(w=>w.length>3).some(w=>words.includes(w))});if(!matches.length)matches=suppliers.filter(s=>q.includes('food')||q.includes('restaurant')||q.includes('cafe'));document.getElementById('aiOutput').innerHTML=matches.length?`<b style="color:var(--navy)">Suggested sample matches</b><div class="ai-results">${matches.map(s=>`<div class="mini"><b>${s.name}</b><p>${s.category} · ${s.products}</p><button class="secondary" onclick="addCompare('${s.id}')">Compare</button> <button onclick="addItem('${s.lead}')">Add to list</button></div>`).join('')}</div>`:'No sample matches found. Try mentioning vegetables, dairy, meat, or pantry products.'}
+function openRequest(){if(!items.length){toast('Add at least one item to your list first.');return}document.getElementById('requestText').value=items.map(x=>'• '+x).join('\\n');document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
-function submitDemo(){
- const business=document.getElementById('business').value.trim(), product=document.getElementById('product').value.trim(), email=document.getElementById('email').value.trim();
- if(!business||!product||!email){showToast('Please complete the business, product, and email fields.');return}
- closeModal();showToast('Demo request preview created — no information was sent.');
-}
-function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',3200)}
-renderSuppliers();
-</script>
-</body>
-</html>
+function submitPreview(){if(!document.getElementById('business').value.trim()||!document.getElementById('email').value.trim()){toast('Enter a business name and contact email.');return}closeModal();toast('Local request preview created. No data was sent.')}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2800)}
+renderSuppliers();renderQuote();updateCounts();
+</script></body></html>
